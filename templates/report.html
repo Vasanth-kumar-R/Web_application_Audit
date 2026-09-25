@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Report — {{ result.url }}</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+
+  {% macro score_class(s) -%}
+    {%- if s >= 8 -%}score-good{%- elif s >= 6 -%}score-mid{%- else -%}score-bad{%- endif -%}
+  {%- endmacro %}
+
+  {% macro verdict(s) -%}
+    {%- if s >= 8 -%}Healthy{%- elif s >= 6 -%}Needs attention{%- else -%}At risk{%- endif -%}
+  {%- endmacro %}
+
+  <div class="masthead">
+    <div class="brand-lockup">
+      <img class="bird" src="{{ url_for('static', filename='img/bird.png') }}" alt="The Social Flys">
+      <div class="brand-text">
+        <h1>The Social Flys</h1>
+        <div class="tagline">Grow Together</div>
+      </div>
+    </div>
+    <div class="stamp">REPORT #{{ report_id[:8] }}</div>
+  </div>
+
+  <div class="report-header">
+    <div>
+      <h2 style="margin-bottom:0;">Audit Report</h2>
+      <div class="url">{{ result.url }} &middot; {{ result.audited_at }}</div>
+    </div>
+  </div>
+
+  <div class="overall-score">
+    <div class="dial {{ score_class(result.overall_score) }}">{{ result.overall_score }}<small>/10</small></div>
+    <div>
+      <div class="label">OVERALL SCORE</div>
+      <div class="verdict {{ score_class(result.overall_score) }}">{{ verdict(result.overall_score) }}</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="/download-pdf/{{ report_id }}">Download PDF report</a>
+    <a class="btn btn-secondary" href="/">Run another audit</a>
+  </div>
+
+  <table class="score-table">
+    <tr><th>Category</th><th style="width:40%">Score</th><th style="width:60px">/10</th></tr>
+    {% for cat in result.categories.values() %}
+    <tr>
+      <td>{{ cat.name }}</td>
+      <td><div class="bar-track"><div class="bar-fill" style="width: {{ (cat.score / 10 * 100) | round(0) }}%;"></div></div></td>
+      <td class="num">{{ cat.score }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if result.swot %}
+  <div class="finding-section">
+    <h2>SWOT Analysis</h2>
+    <div class="swot-summary">{{ result.swot.summary }}</div>
+    <div class="swot-grid">
+      <div class="swot-quad swot-strengths">
+        <h3>Strengths</h3>
+        <ul>{% for item in result.swot.strengths %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      <div class="swot-quad swot-weaknesses">
+        <h3>Weaknesses</h3>
+        <ul>{% for item in result.swot.weaknesses %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      <div class="swot-quad swot-opportunities">
+        <h3>Opportunities</h3>
+        <ul>{% for item in result.swot.opportunities %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      <div class="swot-quad swot-threats">
+        <h3>Threats</h3>
+        <ul>{% for item in result.swot.threats %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if result.fix_plan %}
+  <div class="finding-section agency-plan-section">
+    <h2>
+      <span>Agency Action Plan &mdash; What We Will Fix</span>
+      <span class="score-pill score-good">Target Overall: {{ result.fix_plan.target_overall_score }}/10</span>
+    </h2>
+    <div class="swot-summary" style="border-left: 3px solid var(--yellow);">
+      <strong>The Social Flys 9+ Excellence Blueprint:</strong> {{ result.fix_plan.guarantee_text }}
+    </div>
+
+    <div class="agency-plan-grid">
+      {% for cat in result.fix_plan.categories %}
+      <div class="plan-card">
+        <div class="plan-card-header">
+          <div class="cat-title">{{ cat.name }}</div>
+          <div class="score-transition">
+            <span class="current-score {{ score_class(cat.current_score) }}">{{ cat.current_score }}/10</span>
+            <span class="arrow">&rarr;</span>
+            <span class="target-score score-good">{{ cat.target_score }}/10 Target</span>
+          </div>
+        </div>
+        <div class="plan-meta">
+          <span class="badge priority-{{ cat.impact | lower }}">Priority: {{ cat.impact }}</span>
+          <span class="badge timeline">Timeline: {{ cat.timeframe }}</span>
+        </div>
+        <ul class="fix-list">
+          {% for fix in cat.fixes %}
+          <li>{{ fix }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+
+  {% for cat in result.categories.values() %}
+  <div class="finding-section">
+    <h2>{{ cat.name }} <span class="score-pill {{ score_class(cat.score) }}">{{ cat.score }}/10</span></h2>
+    {% for check in cat.checks %}
+      {% if check.passed == true %}
+        {% set cls = 'pass' %}{% set mark = '✔' %}
+      {% elif check.passed == false %}
+        {% set cls = 'fail' %}{% set mark = '✘' %}
+      {% else %}
+        {% set cls = 'manual' %}{% set mark = '•' %}
+      {% endif %}
+    <div class="check {{ cls }}">
+      <div class="head"><span class="mark">{{ mark }}</span><span>{{ check.label }}</span></div>
+      {% if check.detail %}<div class="detail">{{ check.detail }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+
+  {% if result.integrations %}
+  <div class="finding-section">
+    <h2>Integration status</h2>
+    <div class="check"><div class="head"><span class="mark">&#8226;</span><span>PageSpeed Insights (real Core Web Vitals)</span></div><div class="detail">{{ result.integrations.pagespeed_insights }}</div></div>
+    <div class="check"><div class="head"><span class="mark">&#8226;</span><span>axe-core (real WCAG accessibility scan)</span></div><div class="detail">{{ result.integrations.axe_accessibility }}</div></div>
+    <div class="check"><div class="head"><span class="mark">&#8226;</span><span>VirusTotal (real malware/reputation check)</span></div><div class="detail">{{ result.integrations.virustotal }}</div></div>
+  </div>
+  {% endif %}
+
+  <footer class="note">
+    ✔ passed &nbsp; ✘ needs fixing &nbsp; • requires manual review or a paid third-party API (backlinks, Search Console, competitor data).
+  </footer>
+
+</div>
+</body>
+</html>

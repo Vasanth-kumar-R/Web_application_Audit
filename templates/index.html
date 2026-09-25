@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Social Flys — Website Audit</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="brand-lockup">
+      <img class="bird" src="{{ url_for('static', filename='img/bird.png') }}" alt="The Social Flys">
+      <div class="brand-text">
+        <h1>The Social Flys</h1>
+        <div class="tagline">Grow Together</div>
+      </div>
+    </div>
+    <div class="stamp">WEBSITE AUDIT</div>
+  </div>
+
+  <div class="page-heading">Live technical, SEO, security &amp; UX inspection — scored 1–10, with a SWOT analysis and a downloadable PDF report.</div>
+
+  {% if error %}
+  <div class="error-box"><strong>Could not complete audit:</strong> {{ error }}</div>
+  {% endif %}
+
+  <form class="audit-form" action="/audit" method="post">
+    <label for="url">Website URL to inspect</label>
+    <div class="row">
+      <input type="text" id="url" name="url" placeholder="example.com or https://example.com" required>
+      <button type="submit">Run audit</button>
+    </div>
+    <div class="hint">Runs a live scan: fetches the page, checks headers, SSL, meta tags, links, and more. Takes 5–20 seconds depending on site size.</div>
+  </form>
+
+  <div class="category-grid">
+    <div class="cell"><div class="n">01</div><h3>Technical Health</h3><p>Speed, Core Web Vitals signals, crawlability, redirects, broken links.</p></div>
+    <div class="cell"><div class="n">02</div><h3>SEO</h3><p>Titles, meta descriptions, headers, alt text, schema markup, hreflang.</p></div>
+    <div class="cell"><div class="n">03</div><h3>Social &amp; Sharing</h3><p>Open Graph tags, Twitter/X Cards, linked social profiles.</p></div>
+    <div class="cell"><div class="n">04</div><h3>Brand Recognition</h3><p>Organization schema, logo &amp; social linking, trust signals, About page.</p></div>
+    <div class="cell"><div class="n">05</div><h3>Content Quality</h3><p>Word count, thin-content detection, readability signals.</p></div>
+    <div class="cell"><div class="n">06</div><h3>UX / UI</h3><p>Navigation, forms, footer, favicon presence.</p></div>
+    <div class="cell"><div class="n">07</div><h3>Security</h3><p>HTTPS, SSL certificate validity, security headers, malware checks.</p></div>
+    <div class="cell"><div class="n">08</div><h3>Compliance</h3><p>Privacy policy, terms, cookie consent, accessibility (WCAG).</p></div>
+    <div class="cell"><div class="n">09</div><h3>Local SEO</h3><p>LocalBusiness schema, NAP, embedded map (for physical locations).</p></div>
+    <div class="cell"><div class="n">10</div><h3>Analytics</h3><p>GA4, GTM, Meta/LinkedIn/TikTok/X pixels, heatmap tools.</p></div>
+    <div class="cell"><div class="n">11</div><h3>Competitive</h3><p>Flagged for manual review — needs 3rd-party API data.</p></div>
+    <div class="cell"><div class="n">12</div><h3>SWOT Analysis</h3><p>Strengths, weaknesses, opportunities &amp; threats synthesized from the scan.</p></div>
+  </div>
+
+  <footer class="note">
+    Items that need paid third-party data (backlink profiles, Search Console crawl errors, competitor
+    benchmarking) are listed as manual-review items in your report rather than guessed at.
+  </footer>
+
+</div>
+</body>
+</html>

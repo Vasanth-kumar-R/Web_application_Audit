@@ -1,0 +1,17 @@
+# Environments
+venv/
+venv_*/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated reports (created at runtime, not checked in)
+reports/*.pdf
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

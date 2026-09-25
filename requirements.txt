@@ -1,0 +1,11 @@
+Flask==3.0.3
+requests==2.32.3
+beautifulsoup4==4.12.3
+lxml==5.2.2
+reportlab==4.2.2
+tldextract==5.1.2
+python-dotenv==1.0.1
+
+# Optional, for real WCAG accessibility scanning (axe-core in a headless browser).
+# After installing, also run: playwright install chromium
+playwright==1.47.0

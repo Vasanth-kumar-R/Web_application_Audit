@@ -1,0 +1,591 @@
+/* ============================================================
+   The Social Flys — Website Audit Tool
+   Brand system: black canvas, warm white, signal yellow accent
+   Type: Patrick Hand (brand voice / display) + Inter (everything else)
+   ============================================================ */
+
+:root {
+  --black: #0a0a0a;
+  --panel: #141414;
+  --panel-raised: #1b1b1b;
+  --line: #2a2a2a;
+  --white: #f3f2ec;
+  --grey: #9a9a93;
+  --grey-dim: #6d6d67;
+  --yellow: #d6d23c;
+  --yellow-dim: #b5b12f;
+  --green: #5bb582;
+  --red: #e2685a;
+  --max-width: 900px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Patrick Hand', cursive;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.3em 0;
+  color: var(--white);
+}
+
+a { color: var(--yellow); }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px 90px;
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 26px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-lockup img.bird {
+  height: 46px;
+  width: auto;
+}
+
+.brand-text h1 {
+  font-size: 32px;
+  line-height: 1;
+  margin: 0;
+}
+
+.brand-text .tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-top: 4px;
+}
+
+.masthead .stamp {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--grey);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 3px;
+}
+
+.page-heading {
+  font-size: 15px;
+  color: var(--grey);
+  margin-bottom: 28px;
+}
+
+/* ---------- Form ---------- */
+.audit-form {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 36px;
+}
+
+.audit-form label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 10px;
+}
+
+.audit-form .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.audit-form input[type="text"] {
+  flex: 1 1 320px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.audit-form input[type="text"]::placeholder { color: var(--grey-dim); }
+
+.audit-form input[type="text"]:focus {
+  outline: none;
+  border-color: var(--yellow);
+}
+
+button, .btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 14px 24px;
+  border: 1.5px solid var(--yellow);
+  border-radius: 6px;
+  background: var(--yellow);
+  color: #141400;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover, .btn:hover {
+  background: var(--yellow-dim);
+  border-color: var(--yellow-dim);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--line);
+}
+.btn-secondary:hover {
+  background: var(--panel-raised);
+  border-color: var(--grey-dim);
+  color: var(--white);
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--grey);
+  margin-top: 12px;
+}
+
+.error-box {
+  border: 1.5px solid var(--red);
+  color: #ffb3a8;
+  background: #2a1512;
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-bottom: 26px;
+  font-size: 13.5px;
+}
+
+/* ---------- Category grid (landing page) ---------- */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 32px;
+}
+
+.category-grid .cell {
+  background: var(--panel);
+  padding: 18px;
+}
+
+.category-grid .cell .n {
+  font-size: 11px;
+  color: var(--yellow);
+  margin-bottom: 8px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.category-grid .cell h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.category-grid .cell p {
+  font-size: 12.5px;
+  color: var(--grey);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---------- Report page ---------- */
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 30px;
+}
+
+.report-header .url {
+  font-size: 13px;
+  color: var(--grey);
+  word-break: break-all;
+  margin-top: 4px;
+}
+
+.overall-score {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.overall-score::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 160px;
+  height: 160px;
+  background: url('img/bird.png') no-repeat center / contain;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.overall-score .dial {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 62px;
+  line-height: 1;
+  z-index: 1;
+}
+
+.overall-score .dial small {
+  font-size: 24px;
+  color: var(--grey);
+}
+
+.overall-score .label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.overall-score .verdict {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 22px;
+  margin-top: 4px;
+  display: block;
+}
+
+.score-good { color: var(--green); }
+.score-mid { color: var(--yellow); }
+.score-bad { color: var(--red); }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Score table ---------- */
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.score-table td, .score-table th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.score-table tr:last-child td { border-bottom: none; }
+
+.score-table th {
+  background: var(--panel-raised);
+  color: var(--grey);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bar-track {
+  background: var(--line);
+  height: 8px;
+  width: 100%;
+  border-radius: 4px;
+  position: relative;
+}
+
+.bar-fill {
+  height: 8px;
+  background: var(--yellow);
+  border-radius: 4px;
+}
+
+.score-table .num {
+  font-weight: 700;
+  text-align: right;
+  width: 60px;
+  color: var(--white);
+}
+
+/* ---------- SWOT ---------- */
+.swot-summary {
+  font-size: 14.5px;
+  color: var(--grey);
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+
+@media (max-width: 620px) {
+  .swot-grid { grid-template-columns: 1fr; }
+}
+
+.swot-quad {
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+
+.swot-quad h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swot-quad ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.swot-quad li {
+  font-size: 13px;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.swot-strengths { background: rgba(91, 181, 130, 0.08); border-color: rgba(91, 181, 130, 0.3); }
+.swot-strengths h3 { color: var(--green); }
+
+.swot-weaknesses { background: rgba(226, 104, 90, 0.08); border-color: rgba(226, 104, 90, 0.3); }
+.swot-weaknesses h3 { color: var(--red); }
+
+.swot-opportunities { background: rgba(214, 210, 60, 0.08); border-color: rgba(214, 210, 60, 0.3); }
+.swot-opportunities h3 { color: var(--yellow); }
+
+.swot-threats { background: rgba(154, 154, 147, 0.08); border-color: rgba(154, 154, 147, 0.3); }
+.swot-threats h3 { color: var(--grey); }
+
+/* ---------- Detailed findings ---------- */
+.finding-section { margin-bottom: 34px; }
+
+.finding-section h2 {
+  font-size: 22px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.finding-section h2 .score-pill {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.check {
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.5px;
+}
+
+.check .head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.check .mark {
+  font-size: 14px;
+  width: 16px;
+  flex-shrink: 0;
+}
+
+.check.pass .mark { color: var(--green); }
+.check.fail .mark { color: var(--red); }
+.check.manual .mark { color: var(--grey); }
+
+.check .detail {
+  font-size: 12px;
+  color: var(--grey);
+  margin-top: 4px;
+  margin-left: 26px;
+}
+
+footer.note {
+  font-size: 12px;
+  color: var(--grey-dim);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 40px;
+}
+
+/* ---------- Agency Action Plan & 9+ Target Breakdown ---------- */
+.agency-plan-section {
+  margin-top: 36px;
+  margin-bottom: 44px;
+}
+
+.agency-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .agency-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.plan-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.plan-card-header .cat-title {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 21px;
+  color: var(--white);
+}
+
+.score-transition {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.score-transition .arrow {
+  color: var(--grey-dim);
+}
+
+.score-transition .target-score {
+  background: rgba(91, 181, 130, 0.15);
+  border: 1px solid rgba(91, 181, 130, 0.4);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.plan-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.plan-meta .badge {
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.badge.priority-critical {
+  background: rgba(226, 104, 90, 0.15);
+  color: var(--red);
+  border: 1px solid rgba(226, 104, 90, 0.3);
+}
+
+.badge.priority-high {
+  background: rgba(214, 210, 60, 0.15);
+  color: var(--yellow);
+  border: 1px solid rgba(214, 210, 60, 0.3);
+}
+
+.badge.priority-medium {
+  background: rgba(154, 154, 147, 0.15);
+  color: var(--grey);
+  border: 1px solid rgba(154, 154, 147, 0.3);
+}
+
+.badge.timeline {
+  background: var(--panel-raised);
+  color: var(--grey);
+  border: 1px solid var(--line);
+}
+
+.fix-list {
+  margin: 0;
+  padding-left: 18px;
+  flex: 1;
+}
+
+.fix-list li {
+  font-size: 12.5px;
+  color: var(--white);
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+
